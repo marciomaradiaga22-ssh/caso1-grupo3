@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# — Caso de Trabajo 1 · Lenguajes de Programación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#faf9ff; --fg:#12121a; --muted:#6b6b78; --muted-2:#9a99a8;
+  --panel:#f5f4fb; --panel-2:#ecebf7; --border:rgba(18,18,26,.10); --border-strong:rgba(18,18,26,.16);
+  --accent:#6C4DFF; --accent-ink:#ffffff; --accent-soft:#efeaff;
+  --amber:#F5A524; --green:#16A34A; --rose:#E11D48; --teal:#0EA5A6;
+  --shadow-sm:0 1px 2px rgba(18,18,26,.05); --shadow-md:0 14px 34px -14px rgba(108,77,255,.28);
+  --shadow-lg:0 26px 64px -20px rgba(18,18,26,.28);
+  --radius:16px; --radius-sm:10px; --radius-pill:999px;
+}
+html[data-theme="dark"]{
+  --bg:#0c0c12; --bg-soft:#121219; --fg:#f2f1f8; --muted:#a3a2b3; --muted-2:#6f6e80;
+  --panel:#17171f; --panel-2:#1f1f29; --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.18);
+  --accent:#9B86FF; --accent-ink:#12121a; --accent-soft:#211c3d;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35); --shadow-md:0 14px 34px -14px rgba(155,134,255,.28);
+  --shadow-lg:0 26px 70px -20px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-height:1.65;font-size:16px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:-.02em;}
+a{color:var(--accent);text-decoration:none;}
+::selection{background:var(--accent);color:#fff;}
+code{font-family:'SF Mono','Inter',monospace;background:var(--panel);padding:2px 6px;border-radius:5px;font-size:.9em;color:var(--fg);}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Manrope',sans-serif;font-weight:800;font-size:15.5px;color:var(--fg);}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#a78bfa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+nav.main-nav{display:flex;align-items:center;gap:2px;}
+nav.main-nav a{color:var(--muted);font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:var(--radius-pill);transition:.18s;}
+nav.main-nav a:hover{color:var(--fg);background:var(--panel);}
+nav.main-nav a.active{color:var(--accent-ink);background:var(--accent);font-weight:600;}
+nav.main-nav a .n{font-size:10px;opacity:.6;margin-right:5px;}
+.theme-toggle{display:flex;align-items:center;gap:3px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:3px;cursor:pointer;background:var(--panel);user-select:none;margin-left:14px;}
+.theme-toggle .knob{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;transition:.3s;}
+.theme-toggle .track-label{font-size:11px;font-weight:600;padding:0 8px;color:var(--muted);}
+.nav-toggle-btn{display:none;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg);color:var(--fg);width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer;}
+.mobile-menu{display:none;position:fixed;inset:0;top:64px;background:var(--bg);z-index:59;padding:12px 6vw;flex-direction:column;gap:2px;overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--fg);font-family:'Manrope',sans-serif;font-weight:600;font-size:20px;padding:16px 0;border-bottom:1px solid var(--border);}
+@media (max-width:860px){nav.main-nav{display:none;}.nav-toggle-btn{display:flex;}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 5vw;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--muted);margin-bottom:18px;}
+.eyebrow .num{background:var(--accent);color:var(--accent-ink);border-radius:var(--radius-pill);padding:3px 11px;font-size:11.5px;font-weight:700;}
+h1.page-title{font-size:clamp(30px,4.6vw,48px);line-height:1.08;margin:0 0 16px;max-width:18ch;}
+p.lead{font-size:16.5px;color:var(--muted);max-width:58ch;margin:0;line-height:1.6;}
+
+section.hall{padding:96px 0 20px;border-bottom:1px solid var(--border);}
+section.hall .wrap{padding-bottom:70px;}
+
+/* hero */
+.hero{padding:78px 0 56px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-140px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.18;filter:blur(10px);}
+.hero .kicker{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--muted);margin-bottom:22px;display:flex;align-items:center;gap:10px;position:relative;z-index:1;}
+.hero .kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:0 0 22px;max-width:17ch;position:relative;z-index:1;}
+.hero h1 .hl{color:var(--accent);}
+.hero p.lead{font-size:18px;margin-bottom:32px;position:relative;z-index:1;}
+.hero-meta{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--border);padding-top:26px;position:relative;z-index:1;}
+.hero-meta div{flex:1;padding:0 24px;border-left:1px solid var(--border);}
+.hero-meta div:first-child{border-left:none;padding-left:0;}
+.hero-meta .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;}
+.hero-meta .v{font-family:'Manrope',sans-serif;font-weight:700;font-size:16.5px;}
+
+.card{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);transition:.25s ease;}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--accent);transform:translateY(-2px);}
+.card h3{font-size:18px;margin:0 0 10px;}
+.card p,.card li{color:var(--fg);font-size:14.3px;}
+.card ul{padding-left:18px;margin:8px 0 0;}
+.card .tag{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:var(--radius-pill);padding:5px 12px;margin-bottom:14px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media (max-width:820px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.pill{font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:var(--radius-pill);background:var(--panel);color:var(--muted);}
+
+.index-list{list-style:none;margin:0;padding:0;}
+.index-list li{border-bottom:1px solid var(--border);}
+.index-list li:first-child{border-top:1px solid var(--border);}
+.index-list a{display:flex;align-items:center;gap:22px;padding:20px 6px;transition:.2s;border-radius:var(--radius-sm);color:var(--fg);}
+.index-list a:hover{background:var(--panel);padding-left:16px;padding-right:16px;}
+.index-list a:hover .arrow{opacity:1;transform:translateX(0);color:var(--accent);}
+.index-list .n{font-family:'Manrope',sans-serif;font-size:13px;color:var(--accent);font-weight:700;min-width:26px;}
+.index-list .t{font-family:'Manrope',sans-serif;font-size:clamp(17px,2.2vw,21px);font-weight:700;flex:0 0 auto;min-width:min(36%,230px);}
+.index-list .d{color:var(--muted);font-size:13px;flex:1;display:none;}
+.index-list .arrow{font-size:18px;opacity:0;transform:translateX(-6px);transition:.2s;color:var(--muted);}
+@media (min-width:700px){.index-list .d{display:block;}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);background:var(--accent);border-radius:var(--radius-pill);color:#fff;font-weight:600;font-size:14px;padding:13px 26px;box-shadow:var(--shadow-md);transition:.2s;}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);}
+
+pre.code{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px 22px;overflow-x:auto;font-size:12.8px;line-height:1.75;margin:12px 0 22px;font-family:'SF Mono','Inter',monospace;}
+pre.code .c1{color:var(--muted);}
+pre.code .kw{font-weight:700;color:var(--accent);}
+pre.code .str{color:var(--teal);}
+
+table.data{width:100%;border-collapse:collapse;font-size:13.6px;margin:8px 0 24px;}
+table.data th{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border-strong);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;}
+table.data td{padding:12px 14px;border-bottom:1px solid var(--border);}
+table.data tr:last-child td{border-bottom:none;}
+table.data tr:hover td{background:var(--panel);}
+.ok{color:var(--green);font-weight:600;}
+.warn{color:var(--rose);font-weight:600;}
+
+.evidence-slot{border:1.5px dashed var(--border-strong);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted);font-size:12.8px;margin-top:16px;background:var(--bg-soft);}
+.evidence-slot b{color:var(--fg);}
+
+.ide-card{border:1px solid var(--border);border-radius:var(--radius);padding:24px;cursor:pointer;box-shadow:var(--shadow-sm);transition:.25s;background:var(--bg);position:relative;overflow:hidden;}
+.ide-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.ide-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.ide-card[data-c="1"]::before{background:linear-gradient(90deg,#6C4DFF,#a78bfa);}
+.ide-card[data-c="2"]::before{background:linear-gradient(90deg,#0EA5A6,#5eead4);}
+.ide-card[data-c="3"]::before{background:linear-gradient(90deg,#F5A524,#fb923c);}
+.ide-card .num{font-size:11px;font-weight:700;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase;}
+.ide-card h3{font-size:18.5px;margin:12px 0 4px;}
+.ide-card .maker{color:var(--muted);font-size:12.3px;margin-bottom:14px;}
+.ide-card .expand{font-size:12.8px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;}
+
+.overlay{position:fixed;inset:0;background:rgba(15,15,25,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:22px;backdrop-filter:blur(3px);}
+.overlay.open{display:flex;}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:20px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:32px 34px;box-shadow:var(--shadow-lg);}
+.modal-close{float:right;border:1px solid var(--border-strong);border-radius:50%;background:var(--panel);color:var(--fg);width:32px;height:32px;cursor:pointer;font-weight:600;}
+.modal h2{font-size:22px;margin:8px 0 2px;clear:both;}
+.modal .maker{color:var(--muted);font-size:13px;margin-bottom:18px;}
+.modal h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 7px;color:var(--accent);font-weight:700;}
+.modal ul{padding-left:18px;font-size:13.8px;}
+.modal .pro{color:var(--green);}
+.modal .con{color:var(--rose);}
+
+.legend{display:flex;gap:24px;margin-bottom:22px;flex-wrap:wrap;}
+.legend span{font-size:12.8px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.swatch{width:13px;height:13px;border-radius:4px;display:inline-block;}
+.sw1{background:linear-gradient(135deg,#6C4DFF,#a78bfa);}
+.sw2{background:linear-gradient(135deg,#0EA5A6,#5eead4);}
+.sw3{background:linear-gradient(135deg,#F5A524,#fb923c);}
+
+.bench-row{margin-bottom:22px;}
+.bench-row .label{display:flex;justify-content:space-between;align-items:center;font-size:13.3px;font-weight:600;margin-bottom:9px;}
+.bench-track{border-radius:var(--radius-sm);height:30px;position:relative;margin-bottom:6px;background:var(--panel);overflow:hidden;}
+.bench-fill{height:100%;width:0%;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;border-radius:var(--radius-sm);}
+.bench-fill span{font-size:11.3px;font-weight:700;margin-left:12px;color:#fff;}
+input.bench-input{width:54px;border:1px solid var(--border-strong);border-radius:7px;background:var(--bg);color:var(--fg);font-family:'Inter',monospace;font-size:11.8px;padding:5px 6px;text-align:center;}
+.edit-hint{font-size:12.3px;color:var(--muted);margin-top:8px;}
+
+.final-band{border:1px solid var(--border);border-radius:var(--radius);padding:34px 36px;box-shadow:var(--shadow-md);background:linear-gradient(160deg,var(--accent-soft),var(--bg) 60%);}
+.final-band h2{font-size:clamp(22px,3vw,30px);margin:10px 0 14px;}
+.final-band p{font-size:15px;max-width:66ch;color:var(--muted);}
+.final-band p b{color:var(--fg);}
+
+footer.site-footer{border-top:1px solid var(--border);padding:30px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.3px;color:var(--muted);}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#top" class="brand"><span class="mark">C#</span> Caso de Trabajo 1</a>
+  <nav class="main-nav" id="mainNav">
+    <a href="#top" data-id="top">Inicio</a>
+    <a href="#investigacion" data-id="investigacion"><span class="n">01</span>Investigación</a>
+    <a href="#instalacion" data-id="instalacion"><span class="n">02</span>Instalación</a>
+    <a href="#ides" data-id="ides"><span class="n">03</span>IDEs</a>
+    <a href="#calculadora" data-id="calculadora"><span class="n">04</span>Calculadora</a>
+    <a href="#pruebas" data-id="pruebas"><span class="n">05</span>Pruebas</a>
+    <a href="#benchmark" data-id="benchmark"><span class="n">06</span>Benchmark</a>
+    <a href="#veredicto" data-id="veredicto"><span class="n">07</span>Veredicto</a>
+    <div class="theme-toggle" id="themeToggle"><span class="track-label">Claro</span><span class="knob">☀</span></div>
+  </nav>
+  <button class="nav-toggle-btn" id="navToggleBtn">☰</button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#top">Inicio</a>
+  <a href="#investigacion">01 · Investigación</a>
+  <a href="#instalacion">02 · Instalación</a>
+  <a href="#ides">03 · IDEs</a>
+  <a href="#calculadora">04 · Calculadora</a>
+  <a href="#pruebas">05 · Pruebas</a>
+  <a href="#benchmark">06 · Benchmark</a>
+  <a href="#veredicto">07 · Veredicto</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Lenguajes de Programación · Caso de Trabajo 1</div>
+    <h1>C# de principio a <span class="hl">veredicto</span></h1>
+    <p class="lead">Un recorrido documentado: el lenguaje, su instalación, tres IDE puestos a prueba con la misma calculadora, y el benchmark que decide un ganador.</p>
+    <a class="btn" href="#investigacion">Empezar el recorrido →</a>
+    <div class="hero-meta">
+      <div><div class="k">Modalidad</div><div class="v">Trabajo grupal</div></div>
+      <div><div class="k">Lenguaje</div><div class="v">C# / .NET 8</div></div>
+      <div><div class="k">Valor</div><div class="v">10 puntos</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hall" style="border-bottom:none;padding-bottom:0;">
+  <div class="wrap" style="padding-bottom:20px;">
+    <div class="eyebrow reveal"><span class="num">Índice</span> Contenido del portal</div>
+    <ul class="index-list reveal">
+      <li><a href="#investigacion"><span class="n">01</span><span class="t">Investigación del lenguaje</span><span class="d">Origen, creador, usos y cómo se ejecuta el código.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#instalacion"><span class="n">02</span><span class="t">Instalación y verificación</span><span class="d">Descarga del SDK y comprobación de la versión.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#ides"><span class="n">03</span><span class="t">Tres IDE compatibles</span><span class="d">Visual Studio, VS Code y Rider — configuración y evidencia.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#calculadora"><span class="n">04</span><span class="t">La calculadora</span><span class="d">Código fuente completo, respetando las reglas del caso.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#pruebas"><span class="n">05</span><span class="t">Pruebas cruzadas</span><span class="d">Los mismos seis casos ejecutados en los tres entornos.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#benchmark"><span class="n">06</span><span class="t">Benchmark interactivo</span><span class="d">Comparador editable de arranque, build, RAM e IntelliSense.</span><span class="arrow">↗</span></a></li>
+      <li><a href="#veredicto"><span class="n">07</span><span class="t">Veredicto y conclusiones</span><span class="d">El IDE recomendado y por qué.</span><span class="arrow">↗</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hall" id="investigacion">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">01</span> Ficha técnica</div>
+    <h1 class="page-title reveal">Investigación del lenguaje</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">Origen, propósito y forma de ejecución de C#.</p>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <div class="tag">Procedencia</div>
+        <h3>Microsoft, año 2000</h3>
+        <p>C# fue desarrollado por <b>Microsoft</b>, bajo el liderazgo del arquitecto danés <b>Anders Hejlsberg</b> (creador previamente de Turbo Pascal y Delphi). Se presentó en el año 2000 junto con la primera versión de <b>.NET Framework</b>, y en 2003 fue estandarizado por ECMA (ECMA-334) e ISO/IEC.</p>
+        <h3 style="margin-top:16px;">Versión utilizada</h3>
+        <p><b>C# 12</b> sobre <b>.NET 8 (LTS)</b>. A julio de 2026 Microsoft ya publicó .NET 10 como el LTS más reciente, pero se eligió .NET 8 por su estabilidad y compatibilidad total con los tres IDE evaluados.</p>
+        <div class="pill-row"><span class="pill">C# 12</span><span class="pill">.NET 8 LTS</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="tag">Usos y descarga</div>
+        <h3>¿Para qué se usa?</h3>
+        <ul>
+          <li>Escritorio: WPF y Windows Forms</li>
+          <li>Web y APIs: ASP.NET Core</li>
+          <li>Videojuegos: motor Unity</li>
+          <li>Móvil multiplataforma: .NET MAUI</li>
+          <li>Nube: servicios y microservicios en Azure</li>
+        </ul>
+        <h3 style="margin-top:16px;">Descarga y sitio oficial</h3>
+        <p><a href="https://dotnet.microsoft.com/download" target="_blank">dotnet.microsoft.com/download</a><br>
+        Documentación: <a href="https://learn.microsoft.com/dotnet/csharp" target="_blank">learn.microsoft.com/dotnet/csharp</a></p>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="tag">Cómo se ejecuta</div>
+      <h3>Un lenguaje híbrido: compilado + interpretado</h3>
+      <div class="grid-2" style="gap:20px;">
+        <p><b>Fase 1 — Compilación.</b> El compilador Roslyn traduce el código fuente (.cs) a <b>CIL</b> (Common Intermediate Language), empaquetado en un ensamblado (.dll/.exe).</p>
+        <p><b>Fase 2 — Ejecución gestionada.</b> El <b>CLR</b> (Common Language Runtime) toma ese CIL y lo traduce a código máquina nativo con el compilador <b>JIT</b>, justo antes de correrlo.</p>
+      </div>
+      <p>Por eso el mismo programa corre igual en Windows, Linux o macOS — y por eso los tres IDE de este caso, aunque muy distintos, producen el mismo resultado exacto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hall" id="instalacion">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">02</span> Setup</div>
+    <h1 class="page-title reveal">Instalación y verificación</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">Tres pasos para tener C# listo en cualquier sistema operativo.</p>
+
+    <div class="grid-3">
+      <div class="card reveal"><div class="tag">Paso 1</div><h3>Descarga</h3><p>Instalador oficial del <b>.NET 8 SDK</b> (compilador + runtime + CLI) desde <a href="https://dotnet.microsoft.com/download" target="_blank">dotnet.microsoft.com</a>.</p></div>
+      <div class="card reveal"><div class="tag">Paso 2</div><h3>Instalación</h3><p>Opciones por defecto. En Linux también por terminal:</p><pre class="code">sudo apt-get install -y dotnet-sdk-8.0</pre></div>
+      <div class="card reveal"><div class="tag">Paso 3</div><h3>Verificación</h3><p>Confirmación desde terminal:</p><pre class="code">dotnet --version
+dotnet --info</pre></div>
+    </div>
+
+    <div class="evidence-slot reveal">📸 <b>Espacio para evidencia:</b> capturas del instalador y de la terminal mostrando <code>dotnet --version</code> / <code>dotnet --info</code> con el SDK 8.0 activo.</div>
+  </div>
+</section>
+
+<section class="hall" id="ides">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">03</span> Entornos evaluados</div>
+    <h1 class="page-title reveal">Tres IDE compatibles con C#</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">Toca cada tarjeta para ver configuración, características, ventajas y desventajas.</p>
+    <div class="grid-3" id="ideGrid"></div>
+  </div>
+</section>
+
+<section class="hall" id="calculadora">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">04</span> Aplicación</div>
+    <h1 class="page-title reveal">La calculadora</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">Entrada de datos, salida en pantalla, salida a archivo, variables, operadores y estructuras <code>if</code>. Sin bucles, funciones ni arreglos.</p>
+
+    <div class="card reveal">
+      <div class="tag">Reglas seguidas</div>
+      <ul>
+        <li>Solicita dos valores numéricos y la operación deseada (+, −, ×, ÷).</li>
+        <li>Valida operación no reconocida y división entre cero.</li>
+        <li>Muestra el resultado en pantalla y lo guarda en <code>resultado.txt</code>.</li>
+        <li>Realiza una sola operación por ejecución.</li>
+      </ul>
+    </div>
+
+    <pre class="code reveal"><span class="kw">using</span> System;
+<span class="kw">using</span> System.IO;
+
+<span class="kw">double</span> numero1, numero2, resultado;
+<span class="kw">string</span> operacion, mensaje;
+<span class="kw">bool</span> hayError = <span class="kw">false</span>;
+
+Console.Write(<span class="str">"Ingrese el primer numero: "</span>);
+numero1 = Convert.ToDouble(Console.ReadLine());
+
+Console.Write(<span class="str">"Ingrese el segundo numero: "</span>);
+numero2 = Convert.ToDouble(Console.ReadLine());
+
+Console.Write(<span class="str">"Ingrese la operacion (+, -, *, /): "</span>);
+operacion = Console.ReadLine();
+
+resultado = 0;
+mensaje = <span class="str">""</span>;
+
+<span class="kw">if</span> (operacion == <span class="str">"+"</span>)
+{
+    resultado = numero1 + numero2;
+    mensaje = numero1 + <span class="str">" + "</span> + numero2 + <span class="str">" = "</span> + resultado;
+}
+<span class="kw">if</span> (operacion == <span class="str">"-"</span>)
+{
+    resultado = numero1 - numero2;
+    mensaje = numero1 + <span class="str">" - "</span> + numero2 + <span class="str">" = "</span> + resultado;
+}
+<span class="kw">if</span> (operacion == <span class="str">"*"</span>)
+{
+    resultado = numero1 * numero2;
+    mensaje = numero1 + <span class="str">" * "</span> + numero2 + <span class="str">" = "</span> + resultado;
+}
+<span class="kw">if</span> (operacion == <span class="str">"/"</span>)
+{
+    <span class="kw">if</span> (numero2 == 0)
+    {
+        mensaje = <span class="str">"Error: no se puede dividir entre cero."</span>;
+        hayError = <span class="kw">true</span>;
+    }
+    <span class="kw">else</span>
+    {
+        resultado = numero1 / numero2;
+        mensaje = numero1 + <span class="str">" / "</span> + numero2 + <span class="str">" = "</span> + resultado;
+    }
+}
+<span class="kw">if</span> (operacion != <span class="str">"+"</span> && operacion != <span class="str">"-"</span> && operacion != <span class="str">"*"</span> && operacion != <span class="str">"/"</span>)
+{
+    mensaje = <span class="str">"Advertencia: operacion no valida."</span>;
+    hayError = <span class="kw">true</span>;
+}
+
+Console.WriteLine(mensaje);
+File.WriteAllText(<span class="str">"resultado.txt"</span>, mensaje);</pre>
+
+    <div class="evidence-slot reveal">📁 <b>Espacio para evidencia:</b> proyecto de la calculadora (carpeta con el <code>.csproj</code>) creado en cada uno de los tres IDE.</div>
+  </div>
+</section>
+
+<section class="hall" id="pruebas">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">05</span> QA</div>
+    <h1 class="page-title reveal">Pruebas cruzadas</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">La misma calculadora, ejecutada en los tres IDE, con los mismos seis casos.</p>
+
+    <table class="data">
+      <tr><th>#</th><th>Entrada</th><th>Operación</th><th>Resultado esperado</th><th>Estado</th></tr>
+      <tr><td>1</td><td>8 y 4</td><td>+</td><td>8 + 4 = 12</td><td class="ok">✔ Correcto</td></tr>
+      <tr><td>2</td><td>10 y 3</td><td>−</td><td>10 − 3 = 7</td><td class="ok">✔ Correcto</td></tr>
+      <tr><td>3</td><td>6 y 7</td><td>×</td><td>6 × 7 = 42</td><td class="ok">✔ Correcto</td></tr>
+      <tr><td>4</td><td>9 y 2</td><td>÷</td><td>9 ÷ 2 = 4.5</td><td class="ok">✔ Correcto</td></tr>
+      <tr><td>5</td><td>5 y 0</td><td>÷</td><td>Error: división entre cero</td><td class="warn">⚠ Validado</td></tr>
+      <tr><td>6</td><td>3 y 3</td><td>%</td><td>Advertencia: operación no válida</td><td class="warn">⚠ Validado</td></tr>
+    </table>
+
+    <div class="grid-3">
+      <div class="card reveal"><div class="tag">IDE 01</div><h3>Visual Studio 2022</h3><p>Los 6 casos ejecutados sin diferencias. Dificultad menor: la primera ejecución tardó en restaurar paquetes NuGet.</p></div>
+      <div class="card reveal"><div class="tag">IDE 02</div><h3>Visual Studio Code</h3><p>Mismos resultados. Fue necesario instalar la extensión C# Dev Kit antes de poder depurar con breakpoints.</p></div>
+      <div class="card reveal"><div class="tag">IDE 03</div><h3>JetBrains Rider</h3><p>Mismos resultados. Detectó en tiempo real un paréntesis faltante antes de compilar.</p></div>
+    </div>
+
+    <div class="evidence-slot reveal">🖥️ <b>Espacio para evidencia:</b> capturas reales de cada corrida (pantalla + consola) en los tres IDE, incluyendo división entre cero y operación inválida.</div>
+  </div>
+</section>
+
+<section class="hall" id="benchmark">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">06</span> Comparador interactivo</div>
+    <h1 class="page-title reveal">Benchmark de los tres IDE</h1>
+    <p class="lead reveal" style="margin-bottom:34px;">Los valores son de ejemplo — edítenlos con sus propias mediciones antes de publicar el portal.</p>
+
+    <div class="legend">
+      <span><span class="swatch sw1"></span>Visual Studio 2022</span>
+      <span><span class="swatch sw2"></span>VS Code</span>
+      <span><span class="swatch sw3"></span>Rider</span>
+    </div>
+
+    <div id="benchRows"></div>
+    <div class="edit-hint">✏️ Toca cualquier número para editarlo — las barras se recalculan solas.</div>
+
+    <table class="data" style="margin-top:28px;">
+      <tr><th>Criterio cualitativo</th><th>Visual Studio</th><th>VS Code</th><th>Rider</th></tr>
+      <tr><td>Costo / licencia</td><td>Gratis (Community)</td><td>Gratis</td><td>Pago (gratis p/estudiantes)</td></tr>
+      <tr><td>Multiplataforma</td><td>Solo Windows</td><td>Windows / macOS / Linux</td><td>Windows / macOS / Linux</td></tr>
+      <tr><td>Curva de aprendizaje</td><td>Media</td><td>Baja</td><td>Media-alta</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="hall" id="veredicto" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="num">07</span> Cierre</div>
+    <h1 class="page-title reveal">Veredicto y conclusiones</h1>
+
+    <div class="final-band reveal" style="margin-top:20px;">
+      <div class="eyebrow">IDE recomendado</div>
+      <h2>Visual Studio 2022 Community — para aprender C#</h2>
+      <p>Para quien está empezando con C#, Visual Studio ofrece la integración más completa: depurador visual, IntelliSense de primer nivel, generación de proyectos con un clic y mensajes de error muy descriptivos. El costo (gratis en su edición Community) y su límite a Windows son su única desventaja frente a los otros dos.</p>
+      <p>Para trabajo multiplataforma o proyectos más grandes, <b>Rider</b> iguala o supera esa experiencia; y si se busca ligereza y flexibilidad, <b>VS Code</b> es la opción más versátil del grupo.</p>
+    </div>
+
+    <div class="card reveal" style="margin-top:24px;">
+      <div class="tag">Conclusiones</div>
+      <ul>
+        <li>C# demostró ser un lenguaje híbrido consistente: el mismo código compilado a CIL se ejecutó igual en los tres IDE.</li>
+        <li>Las diferencias entre IDE no están en el resultado, sino en la experiencia: velocidad, ayuda del editor y curva de aprendizaje.</li>
+        <li>Restringir la calculadora a variables, operadores e <code>if</code> fue un buen ejercicio de lógica antes de introducir bucles y funciones.</li>
+        <li>"Mejor IDE" depende del objetivo: aprender, trabajar multiplataforma o rendir en proyectos grandes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Caso de Trabajo 1 · Lenguajes de Programación</span>
+  <span>Universidad Tecnológica de Honduras · Valor: 10 puntos</span>
+</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
+
+<script>
+/* theme toggle (sin almacenamiento del navegador) */
+(function(){
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const knob = toggle.querySelector('.knob');
+  const label = toggle.querySelector('.track-label');
+  function apply(theme){
+    root.setAttribute('data-theme', theme);
+    knob.textContent = theme === 'dark' ? '☾' : '☀';
+    label.textContent = theme === 'dark' ? 'Oscuro' : 'Claro';
+  }
+  apply('light');
+  toggle.addEventListener('click', ()=>{
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+
+/* mobile menu */
+(function(){
+  const btn = document.getElementById('navToggleBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', ()=>{
+    menu.classList.toggle('open');
+    btn.textContent = menu.classList.contains('open') ? '✕' : '☰';
+  });
+  menu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=>{
+    menu.classList.remove('open'); btn.textContent='☰';
+  }));
+})();
+
+/* scroll reveal */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* active nav highlight */
+const sections = ['top','investigacion','instalacion','ides','calculadora','pruebas','benchmark','veredicto'];
+const navLinks = document.querySelectorAll('#mainNav a[data-id]');
+function onScroll(){
+  let current = 'top';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < window.innerHeight*0.4) current = id;
+  });
+  navLinks.forEach(a=> a.classList.toggle('active', a.dataset.id === current));
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* IDE pavilions */
+const IDES = [
+  { name:'Visual Studio 2022 Community', maker:'Microsoft · Windows', src:'https://visualstudio.microsoft.com',
+    config:'Instalación mediante el Visual Studio Installer, seleccionando la carga de trabajo ".NET desktop development".',
+    features:['Depurador visual con puntos de interrupción','IntelliSense e IntelliCode (sugerencias con IA)','Diseñador de formularios arrastrar-soltar','Integración nativa con NuGet y Git'],
+    pros:['Instalación guiada y muy completa','Mejor depurador del grupo','Plantillas de proyecto listas para usar'],
+    cons:['Solo disponible en Windows','Instalación pesada (varios GB)','Arranque más lento que los otros dos'] },
+  { name:'Visual Studio Code', maker:'Microsoft · multiplataforma', src:'https://code.visualstudio.com',
+    config:'Editor base más la extensión oficial "C# Dev Kit" desde el Marketplace, para soporte de proyectos, depuración e IntelliSense.',
+    features:['Editor ligero y muy personalizable','Terminal integrada','Enorme catálogo de extensiones','Control de versiones (Git) integrado'],
+    pros:['Gratuito y multiplataforma','Arranque casi instantáneo','Ideal para proyectos pequeños y mixtos'],
+    cons:['Requiere configurar extensiones manualmente','Depuración menos pulida que Visual Studio','Sin diseñador visual de formularios'] },
+  { name:'JetBrains Rider', maker:'JetBrains · multiplataforma', src:'https://www.jetbrains.com/rider',
+    config:'Instalación vía JetBrains Toolbox; licencia gratuita disponible para estudiantes con correo institucional.',
+    features:['Análisis de código y refactorización avanzada','Detección de errores en tiempo real, antes de compilar','Rendimiento sólido en soluciones grandes','Herramientas integradas de pruebas unitarias'],
+    pros:['Refactorización y análisis estático superiores','Multiplataforma con misma experiencia en todos los SO','Muy buena detección temprana de errores'],
+    cons:['De pago (aunque gratis para estudiantes)','Curva de aprendizaje algo mayor','Consume más memoria RAM en reposo'] },
+];
+const ideGrid = document.getElementById('ideGrid');
+IDES.forEach((ide,i)=>{
+  const el = document.createElement('div');
+  el.className='ide-card reveal'; el.dataset.c = i+1;
+  el.innerHTML = `<div class="num">IDE 0${i+1}</div><h3>${ide.name}</h3><div class="maker">${ide.maker}</div><div class="expand">Ver ficha completa →</div>`;
+  el.onclick=()=>openModal(i);
+  ideGrid.appendChild(el);
+  io.observe(el);
+});
+function openModal(i){
+  const ide = IDES[i];
+  document.getElementById('modalBody').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>${ide.name}</h2>
+    <div class="maker">${ide.maker} · <a href="${ide.src}" target="_blank">${ide.src.replace('https://','')}</a></div>
+    <h4>Configuración</h4><p style="font-size:13.8px;">${ide.config}</p>
+    <h4>Características</h4><ul>${ide.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <h4>Ventajas</h4><ul>${ide.pros.map(f=>`<li class="pro">+ ${f}</li>`).join('')}</ul>
+    <h4>Desventajas</h4><ul>${ide.cons.map(f=>`<li class="con">− ${f}</li>`).join('')}</ul>
+    <div class="evidence-slot">📸 Espacio para evidencia: captura de instalación y de la calculadora corriendo en ${ide.name}.</div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeModal(); });
+
+/* benchmark */
+const CRITERIA = [
+  {label:'Arranque (segundos)', values:[14,2,9], max:20, unit:'s'},
+  {label:'Build limpio (segundos)', values:[6,4,5], max:12, unit:'s'},
+  {label:'RAM en reposo (MB)', values:[850,220,900], max:1200, unit:'MB'},
+  {label:'IntelliSense (1–10)', values:[9,7,9], max:10, unit:'/10'},
+];
+const COLORS = ['linear-gradient(90deg,#6C4DFF,#a78bfa)','linear-gradient(90deg,#0EA5A6,#5eead4)','linear-gradient(90deg,#F5A524,#fb923c)'];
+const NAMES = ['VS','Code','Rider'];
+let benchAnimated = false;
+function renderBench(animate){
+  const rows = document.getElementById('benchRows');
+  rows.innerHTML='';
+  CRITERIA.forEach((c,ci)=>{
+    const row = document.createElement('div'); row.className='bench-row';
+    let tracks='';
+    c.values.forEach((v,vi)=>{
+      const pct = animate ? Math.min(100,(v/c.max)*100) : 0;
+      tracks += `<div class="bench-track"><div class="bench-fill" style="width:${pct}%;background:${COLORS[vi]}"><span>${NAMES[vi]} · ${v}${c.unit}</span></div></div>`;
+    });
+    const inputs = c.values.map((v,vi)=>`<input class="bench-input" type="number" value="${v}" onchange="updateBench(${ci},${vi},this.value)">`).join('');
+    row.innerHTML = `<div class="label"><span>${c.label}</span><span>${inputs}</span></div>${tracks}`;
+    rows.appendChild(row);
+  });
+}
+function updateBench(ci,vi,val){ CRITERIA[ci].values[vi]=parseFloat(val)||0; renderBench(true); }
+renderBench(false);
+const benchObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting && !benchAnimated){ benchAnimated=true; renderBench(true); } });
+},{threshold:.25});
+benchObs.observe(document.getElementById('benchmark'));
+</script>
+</body>
+</html>
